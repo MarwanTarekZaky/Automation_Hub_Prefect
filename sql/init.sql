@@ -1,0 +1,7 @@
+
+CREATE TABLE IF NOT EXISTS scraped_items (
+  id SERIAL PRIMARY KEY,
+  title TEXT NOT NULL,
+  url TEXT NOT NULL,
+  scraped_at TIMESTAMP WITH TIME ZONE DEFAULT now()
+);

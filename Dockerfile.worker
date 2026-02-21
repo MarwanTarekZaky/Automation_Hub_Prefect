@@ -1,0 +1,16 @@
+
+FROM python:3.11-slim
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    wget gnupg ca-certificates fonts-liberation libasound2 libatk1.0-0 libatk-bridge2.0-0 \
+    libc6 libdrm2 libxkbcommon0 libgtk-3-0 libnss3 libxcomposite1 libxdamage1 libxrandr2 \
+    libgbm1 libpango-1.0-0 libxshmfence1 libxfixes3 libwayland-client0 libwayland-egl1 \
+    libwayland-server0 libegl1 libgles2 && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt && playwright install --with-deps chromium
+COPY common ./common
+COPY flows ./flows
+COPY sql ./sql
+COPY .env.example ./.env
+ENV PYTHONUNBUFFERED=1
